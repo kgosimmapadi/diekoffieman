@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Contact &amp; Info | Die Koffieman</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f27f0d",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-[#1c140d] dark:text-[#fcfaf8] min-h-screen">
+    <div class="layout-container flex flex-col min-h-screen">
+        <!-- Top Navigation -->
+        <header
+            class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/10 px-6 md:px-20 py-4 bg-white dark:bg-background-dark/50 sticky top-0 z-50 backdrop-blur-md">
+            <div class="flex items-center gap-4 text-primary cursor-pointer"
+                onclick="window.location.href='index.html'">
+                <div class="size-10 overflow-hidden rounded-xl border border-primary/10">
+                    <img src="assets/images/logo.png" alt="Die Koffieman Logo" class="w-full h-full object-cover">
+                </div>
+                <h2 class="text-[#1c140d] dark:text-white text-xl font-bold leading-tight tracking-tight">Die Koffieman
+                </h2>
+            </div>
+            <div class="flex items-center gap-8">
+                <nav class="hidden md:flex items-center gap-9">
+                    <a class="text-[#1c140d] dark:text-white text-sm font-medium hover:text-primary transition-colors"
+                        href="index.html">Home</a>
+                    <a class="text-[#1c140d] dark:text-white text-sm font-medium hover:text-primary transition-colors"
+                        href="menu.html">Menu</a>
+                    <a class="text-primary text-sm font-bold underline decoration-2 underline-offset-4"
+                        href="contact.html">Contact</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <button id="theme-toggle"
+                        class="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all hover:bg-primary/20">
+                        <svg class="sun-icon hidden dark:block size-5" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                        </svg>
+                        <svg class="moon-icon block dark:hidden size-5" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+                    <button
+                        class="flex min-w-[84px] cursor-pointer items-center justify-center rounded-lg h-10 px-5 bg-primary text-white text-sm font-bold transition-transform active:scale-95"
+                        onclick="window.location.href='menu.html'">
+                        Order Now
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-button"
+                        class="md:hidden flex flex-col gap-1.5 p-2 bg-primary/10 rounded-lg">
+                        <span class="w-6 h-0.5 bg-primary"></span>
+                        <span class="w-6 h-0.5 bg-primary"></span>
+                        <span class="w-6 h-0.5 bg-primary"></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu"
+            class="fixed inset-0 z-[60] bg-background-dark/95 flex flex-col items-center justify-center gap-8 translate-x-full transition-transform duration-300">
+            <button id="close-menu" class="absolute top-6 right-6 text-white text-3xl">&times;</button>
+            <a class="text-white text-2xl font-bold hover:text-primary transition-colors" href="index.html">Home</a>
+            <a class="text-white text-2xl font-bold hover:text-primary transition-colors" href="menu.html">Menu</a>
+            <a class="text-white text-2xl font-bold hover:text-primary transition-colors"
+                href="contact.html">Location</a>
+            <button class="mt-4 px-8 py-3 bg-primary text-white rounded-xl font-bold"
+                onclick="window.location.href='menu.html'">Order Online</button>
+        </div>
+
+        <!-- Main JS -->
+        <script src="assets/js/main.js"></script>
+        <main class="flex-1 max-w-[1200px] mx-auto w-full px-6 py-10">
+            <!-- Hero Grid: Map and Info -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+                <!-- Left: Information -->
+                <div class="flex flex-col justify-center space-y-6">
+                    <div>
+                        <span
+                            class="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full mb-3 uppercase tracking-wider">Our
+                            Location</span>
+                        <h1 class="text-4xl font-extrabold tracking-tight mb-2">Visit our Drive-Through</h1>
+                        <p class="text-[#9c7349] dark:text-gray-400 text-lg">Fresh coffee for your commute at 39 Bendor
+                            Drive, Polokwane.</p>
+                    </div>
+                    <!-- Operating Hours -->
+                    <div class="bg-white dark:bg-[#2d2116] rounded-xl p-6 shadow-sm border border-primary/5">
+                        <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">schedule</span>
+                            Operating Hours
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center py-2 border-b border-primary/5 last:border-0">
+                                <p class="text-[#9c7349] dark:text-gray-400 text-sm font-medium">Monday - Friday</p>
+                                <p class="text-[#1c140d] dark:text-white text-sm font-bold">06:30 - 18:00</p>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-primary/5 last:border-0">
+                                <p class="text-[#9c7349] dark:text-gray-400 text-sm font-medium">Saturday</p>
+                                <p class="text-[#1c140d] dark:text-white text-sm font-bold">07:00 - 14:00</p>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-primary/5 last:border-0">
+                                <p class="text-[#9c7349] dark:text-gray-400 text-sm font-medium">Sunday</p>
+                                <p class="text-primary text-sm font-bold italic">Closed</p>
+                            </div>
+                            <div class="flex justify-between items-center py-2 last:border-0">
+                                <p class="text-[#9c7349] dark:text-gray-400 text-sm font-medium">Public Holidays</p>
+                                <p class="text-primary text-sm font-bold italic">Closed</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Call Button -->
+                    <div class="flex items-center gap-4">
+                        <button
+                            class="flex-1 flex min-w-[200px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-6 bg-primary text-white gap-3 text-lg font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+                            <span class="material-symbols-outlined">call</span>
+                            <span>Call +27 15 123 4567</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Right: Map -->
+                <div
+                    class="w-full h-[450px] lg:h-auto min-h-[400px] bg-slate-200 dark:bg-slate-800 rounded-2xl overflow-hidden relative shadow-inner">
+                    <div class="absolute inset-0 bg-cover bg-center"
+                        data-alt="Interactive map showing Die Koffieman location in Polokwane"
+                        data-location="Polokwane, South Africa"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCgcRTZH22nSsUjoVKjKfKo-W-xr9d-7FX_YL2cAJE1pQzL42I5uMOL5fHV8t72RLH5WkPw6vLwb_HFynU_nDbsRRe4snhvgzeR6-Ka4SGmPxYyHVk8I0HGIk9pspH_OuWRJiI7YwDuA0cjX0Hpa2CP7IsgLLBYs4xLmQSaD674g4-Zy85BaSGEUDuL-BU8TymDTSP_0Wn-uiFhc42fyiJfek6b-uCHOJNbiH6iJkcgIh41KBRXJU9Sr-bEjyHOa16MRZH9r5-Kr6Q');">
+                        <div
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+                            <div class="bg-primary text-white p-2 rounded-full shadow-xl animate-bounce">
+                                <span class="material-symbols-outlined text-3xl">location_on</span>
+                            </div>
+                            <div class="bg-white px-3 py-1 rounded shadow-lg text-xs font-bold mt-1 text-[#1c140d]">We
+                                are here!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- The Story Section -->
+            <section id="about"
+                class="mb-16 bg-white dark:bg-[#2d2116] rounded-2xl overflow-hidden shadow-sm border border-primary/5 flex flex-col md:flex-row">
+                <div class="w-full md:w-1/3 h-64 md:h-auto bg-cover bg-center"
+                    data-alt="Artisanal coffee brewing process close up"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD3lxIyb1XusPz6ce3SpkkeCt7YRYDdaQ5xBgOP_QerSdGIr2NbDIGCz_PpK4cAY7t2EK62hOR1GDE5M-stU8p9dWAYmfXhCyrJAa--uH4Il4Z5DRAacF2SDmofwDyoShYShRBTcpyxuA4CRZxUfex7VvuqpGDkQ-qtPX6P_YwIwtUSzaCXXwp0mKG0lHcnoRoiNDg4YqgXQbZwbvuDW2UcSQ7xjY_AtP8VWiEtpy3WN_tFO2mn8zv7zRZYOXVGYumfULmQT8rmPS8');">
+                </div>
+                <div class="w-full md:w-2/3 p-8 lg:p-12">
+                    <h2 class="text-2xl font-bold mb-6 text-primary">The Story of Die Koffieman</h2>
+                    <div class="space-y-4 text-[#1c140d] dark:text-gray-300 leading-relaxed">
+                        <p>
+                            Born from a deep passion for the perfect roast and a desire to serve Polokwane's early
+                            risers, Die Koffieman started as a small dream of bringing premium artisanal coffee to the
+                            daily commute. We believe that quality should never be sacrificed for speed.
+                        </p>
+                        <p>
+                            Every bean we use is ethically sourced and roasted to perfection, ensuring that your quick
+                            drive-through stop results in the best cup of coffee your day has to offer. Whether you're
+                            headed to the office or starting a road trip, we're here to fuel your journey.
+                        </p>
+                        <p class="font-bold italic text-primary">"Kwaliteit in elke koppie, spoed in elke diens."</p>
+                    </div>
+                </div>
+            </section>
+            <!-- Catering Inquiry Form -->
+            <section
+                class="max-w-[800px] mx-auto bg-[#fefefe] dark:bg-background-dark/30 rounded-2xl p-8 border border-primary/10">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold mb-2">Catering Inquiries</h2>
+                    <p class="text-[#9c7349] dark:text-gray-400">Need the best coffee in town for your next event or
+                        office meeting?</p>
+                </div>
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-semibold text-[#1c140d] dark:text-white pl-1">Full Name</label>
+                        <input
+                            class="w-full px-4 py-3 rounded-lg border border-primary/20 bg-white dark:bg-[#2d2116] focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                            placeholder="Jan van der Merwe" type="text" />
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-semibold text-[#1c140d] dark:text-white pl-1">Email Address</label>
+                        <input
+                            class="w-full px-4 py-3 rounded-lg border border-primary/20 bg-white dark:bg-[#2d2116] focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                            placeholder="jan@example.com" type="email" />
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-semibold text-[#1c140d] dark:text-white pl-1">Event Date</label>
+                        <input
+                            class="w-full px-4 py-3 rounded-lg border border-primary/20 bg-white dark:bg-[#2d2116] focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                            type="date" />
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-semibold text-[#1c140d] dark:text-white pl-1">Number of
+                            People</label>
+                        <select
+                            class="w-full px-4 py-3 rounded-lg border border-primary/20 bg-white dark:bg-[#2d2116] focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all">
+                            <option>10-25 people</option>
+                            <option>25-50 people</option>
+                            <option>50+ people</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col gap-2 md:col-span-2">
+                        <label class="text-sm font-semibold text-[#1c140d] dark:text-white pl-1">Special
+                            Requirements</label>
+                        <textarea
+                            class="w-full px-4 py-3 rounded-lg border border-primary/20 bg-white dark:bg-[#2d2116] focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                            placeholder="Tell us more about your event..." rows="4"></textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <button
+                            class="w-full bg-primary text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-primary/30 transition-all flex items-center justify-center gap-2"
+                            type="submit">
+                            <span class="material-symbols-outlined">send</span>
+                            Send Inquiry
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </main>
+        <!-- Footer -->
+        <footer class="bg-white dark:bg-[#1a130c] py-12 px-6 md:px-20 border-t border-primary/5 mt-auto">
+            <div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="flex flex-col gap-4">
+                    <div class="flex items-center gap-2 text-primary cursor-pointer"
+                        onclick="window.location.href='index.html'">
+                        <div class="size-10 overflow-hidden rounded-xl border border-primary/10">
+                            <img src="assets/images/logo.png" alt="Die Koffieman Logo"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <h2 class="text-[#1c140d] dark:text-white text-lg font-bold">Die Koffieman</h2>
+                    </div>
+                    <p class="text-sm text-[#9c7349] dark:text-gray-400">Polokwane's favorite drive-through coffee
+                        experience. Fast, fresh, and flavored with passion.</p>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <h3 class="font-bold text-[#1c140d] dark:text-white">Quick Links</h3>
+                    <div class="flex flex-col gap-2 text-sm text-[#9c7349] dark:text-gray-400">
+                        <a class="hover:text-primary transition-colors" href="menu.html">Our Menu</a>
+                        <a class="hover:text-primary transition-colors" href="contact.html">Locations</a>
+                        <a class="hover:text-primary transition-colors" href="#">Catering</a>
+                        <a class="hover:text-primary transition-colors" href="#">Careers</a>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <h3 class="font-bold text-[#1c140d] dark:text-white">Follow Us</h3>
+                    <div class="flex gap-4">
+                        <a class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all"
+                            href="#">
+                            <span class="material-symbols-outlined text-[20px]">share</span>
+                        </a>
+                        <a class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all"
+                            href="#">
+                            <span class="material-symbols-outlined text-[20px]">camera</span>
+                        </a>
+                    </div>
+                    <p class="text-xs text-[#9c7349] dark:text-gray-500 pt-4">© 2024 Die Koffieman. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

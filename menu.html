@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Die Koffieman Menu - Polokwane's Best Drive-Through Coffee</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f27f0d",
+                        "secondary-blue": "#1e3a8a", // Blue headings as requested
+                        "background-light": "#fcfaf8",
+                        "background-dark": "#1c140d",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-[#1c140d] dark:text-white antialiased transition-colors duration-200">
+    <div class="relative flex min-h-screen flex-col overflow-x-hidden">
+        <!-- Header / TopNavBar -->
+        <header
+            class="sticky top-0 z-50 w-full border-b border-[#f4ede7] dark:border-[#3d2e21] bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+            <div class="mx-auto max-w-[1200px] px-6 lg:px-10 flex h-20 items-center justify-between">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="window.location.href='index.html'">
+                    <div
+                        class="flex h-12 w-12 items-center justify-center rounded-xl bg-white overflow-hidden p-1 shadow-sm border border-primary/5">
+                        <img src="assets/images/logo.png" alt="Die Koffieman Logo" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-extrabold tracking-tight text-secondary-blue dark:text-primary">Die
+                            Koffieman</h1>
+                        <p class="text-[10px] uppercase tracking-widest text-[#9c7349] font-bold">Polokwane Drive-Thru
+                        </p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-sm font-semibold hover:text-primary transition-colors" href="index.html">Home</a>
+                    <a class="text-sm font-semibold hover:text-primary transition-colors" href="menu.html">Menu</a>
+                    <a class="text-sm font-semibold hover:text-primary transition-colors"
+                        href="contact.html">Location</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <button id="theme-toggle"
+                        class="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all hover:bg-primary/20">
+                        <svg class="sun-icon hidden dark:block size-5" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                        </svg>
+                        <svg class="moon-icon block dark:hidden size-5" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+                    <button
+                        class="hidden sm:flex h-11 items-center justify-center rounded-lg bg-primary px-6 text-sm font-bold text-white shadow-md hover:bg-primary/90 transition-all"
+                        onclick="window.location.href='contact.html'">
+                        Find Us
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-button"
+                        class="md:hidden flex flex-col gap-1.5 p-2 bg-primary/10 rounded-lg">
+                        <span class="w-6 h-0.5 bg-primary"></span>
+                        <span class="w-6 h-0.5 bg-primary"></span>
+                        <span class="w-6 h-0.5 bg-primary"></span>
+                    </button>
+
+                </div>
+            </div>
+        </header>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu"
+            class="fixed inset-0 z-[60] bg-background-dark/95 flex flex-col items-center justify-center gap-8 translate-x-full transition-transform duration-300">
+            <button id="close-menu" class="absolute top-6 right-6 text-white text-3xl">&times;</button>
+            <a class="text-white text-2xl font-bold hover:text-primary transition-colors" href="index.html">Home</a>
+            <a class="text-white text-2xl font-bold hover:text-primary transition-colors" href="menu.html">Menu</a>
+            <a class="text-white text-2xl font-bold hover:text-primary transition-colors"
+                href="contact.html">Location</a>
+            <button class="mt-4 px-8 py-3 bg-primary text-white rounded-xl font-bold"
+                onclick="window.location.href='contact.html'">Find Us</button>
+        </div>
+
+        <!-- Main JS -->
+        <script src="assets/js/main.js"></script>
+        <main class="mx-auto w-full max-w-[1200px] flex-1 px-6 lg:px-10 py-8">
+            <!-- Page Heading -->
+            <div
+                class="mb-8 flex flex-wrap items-end justify-between gap-6 border-b border-[#f4ede7] dark:border-[#3d2e21] pb-8">
+                <div class="max-w-2xl">
+                    <h2 class="text-4xl font-black tracking-tight text-secondary-blue dark:text-white lg:text-5xl">Our
+                        Menu</h2>
+                    <p class="mt-4 text-lg text-[#9c7349] dark:text-[#c7a98a]">Freshly brewed for the Polokwane commute.
+                        Quick, easy, and delicious. Grab your fix without leaving your car.</p>
+                </div>
+                <div class="flex gap-3">
+                    <button
+                        class="flex h-12 items-center gap-2 rounded-xl bg-[#f4ede7] dark:bg-[#3d2e21] px-6 text-sm font-bold text-secondary-blue dark:text-white hover:bg-primary/10 transition-colors">
+                        <span class="material-symbols-outlined text-xl">shopping_cart</span>
+                        <span>Order for Pickup</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Featured: Specialty of the House -->
+            <section class="mb-12">
+                <div
+                    class="relative overflow-hidden rounded-2xl border border-primary/20 bg-primary/5 p-8 dark:bg-primary/10 lg:p-10">
+                    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+                        <div class="flex-1">
+                            <span
+                                class="inline-block rounded-full bg-primary px-4 py-1 text-[10px] font-bold uppercase tracking-widest text-white mb-4">Chef's
+                                Choice</span>
+                            <h3 class="text-2xl font-extrabold text-secondary-blue dark:text-white lg:text-3xl">The
+                                Koffieman Signature Blend</h3>
+                            <p class="mt-3 max-w-xl text-base leading-relaxed text-[#9c7349] dark:text-[#d1b69a]">
+                                A rich, full-bodied dark roast with distinct notes of Belgian chocolate and toasted
+                                hazelnuts. Roasted locally in small batches to ensure the ultimate morning pick-me-up
+                                for every Polokwane local.
+                            </p>
+                            <div class="mt-6 flex items-center gap-4">
+                                <button
+                                    class="flex h-10 items-center justify-center rounded-lg bg-primary px-8 text-sm font-bold text-white shadow-lg shadow-primary/20">
+                                    R 35.00
+                                </button>
+                                <span class="text-sm font-medium text-[#9c7349] italic">Regular size</span>
+                            </div>
+                        </div>
+                        <div class="hidden lg:block w-48 h-48 bg-cover bg-center rounded-2xl rotate-3 shadow-2xl"
+                            data-alt="High quality close up of steaming coffee"
+                            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD_7PCM2SHM_iuD2YksBg8keEb2pGjdMPxXF_9B-2ZRGVwHQ4Sn61Yf3K_2FgUfadvobNjETcG1COLa9OLMLVtqN41feZ0IOjNUn9uKQnVrK-vp0PNKQ7DfS7Co62thtI7LfUvi1xSbeLxD0IF1BUa87_Yxs0k6cU9PQ26U6Uj9Lv3FvsvhkI_tDbLLsqounFZpqicT6fpPV7iD5tDcnASz9QKpXfyQY-DNSaGaURQo94Qz1sYRBf4SinlXnzicXL2o_YoTJTXawBU");'>
+                        </div>
+                    </div>
+                    <!-- Abstract Background Pattern -->
+                    <div class="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl"></div>
+                </div>
+            </section>
+            <!-- Menu Tabs -->
+            <div class="sticky top-20 z-40 mb-8 bg-background-light dark:bg-background-dark">
+                <nav class="sticky-tabs flex border-b border-[#e8dbce] dark:border-[#3d2e21] gap-8">
+                    <a class="flex flex-col items-center justify-center border-b-2 border-primary pb-4 pt-4 text-primary"
+                        href="#coffee">
+                        <p class="text-sm font-bold tracking-wide">Coffee &amp; Espresso</p>
+                    </a>
+                    <a class="flex flex-col items-center justify-center border-b-2 border-transparent pb-4 pt-4 text-[#9c7349] hover:text-primary transition-colors"
+                        href="#other">
+                        <p class="text-sm font-bold tracking-wide">Other Drinks</p>
+                    </a>
+                    <a class="flex flex-col items-center justify-center border-b-2 border-transparent pb-4 pt-4 text-[#9c7349] hover:text-primary transition-colors"
+                        href="#snacks">
+                        <p class="text-sm font-bold tracking-wide">Snacks &amp; Pastries</p>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Menu Grid Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12">
+                <!-- Coffee & Espresso Category -->
+                <div class="col-span-1 md:col-span-2" id="coffee">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="material-symbols-outlined text-primary text-3xl">coffee_maker</span>
+                        <h2 class="text-2xl font-bold text-secondary-blue dark:text-white">Coffee &amp; Espresso</h2>
+                    </div>
+                </div>
+                <!-- Coffee Items -->
+                <div
+                    class="menu-item group flex items-start justify-between gap-4 p-4 rounded-xl hover:bg-white dark:hover:bg-white/5 transition-all">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2">
+                            <h4 class="text-lg font-bold text-secondary-blue dark:text-white">Americano</h4>
+                            <span class="h-1 w-1 rounded-full bg-[#e8dbce]"></span>
+                            <span class="text-xs font-bold text-primary">Hot / Iced</span>
+                        </div>
+                        <p class="mt-1 text-sm text-[#9c7349] dark:text-[#c7a98a]">A double shot of espresso topped with
+                            hot water for a smooth finish.</p>
+                    </div>
+                    <span
+                        class="rounded-lg bg-[#f4ede7] dark:bg-[#3d2e21] px-3 py-1 text-sm font-bold text-secondary-blue dark:text-primary whitespace-nowrap">R
+                        28.00</span>
+                </div>
+                <div
+                    class="menu-item group flex items-start justify-between gap-4 p-4 rounded-xl hover:bg-white dark:hover:bg-white/5 transition-all">
+                    <div class="flex-1">
+                        <h4 class="text-lg font-bold text-secondary-blue dark:text-white">Cappuccino</h4>
+                        <p class="mt-1 text-sm text-[#9c7349] dark:text-[#c7a98a]">Equally balanced espresso, steamed
+                            milk, and a thick layer of foam.</p>
+                    </div>
+                    <span
+                        class="rounded-lg bg-[#f4ede7] dark:bg-[#3d2e21] px-3 py-1 text-sm font-bold text-secondary-blue dark:text-primary whitespace-nowrap">R
+                        32.00</span>
+                </div>
+                <div
+                    class="menu-item group flex items-start justify-between gap-4 p-4 rounded-xl hover:bg-white dark:hover:bg-white/5 transition-all">
+                    <div class="flex-1">
+                        <h4 class="text-lg font-bold text-secondary-blue dark:text-white">Cafe Latte</h4>
+                        <p class="mt-1 text-sm text-[#9c7349] dark:text-[#c7a98a]">Silky steamed milk poured over a rich
+                            double shot of espresso.</p>
+                    </div>
+                    <span
+                        class="rounded-lg bg-[#f4ede7] dark:bg-[#3d2e21] px-3 py-1 text-sm font-bold text-secondary-blue dark:text-primary whitespace-nowrap">R
+                        34.00</span>
+                </div>
+                <div
+                    class="menu-item group flex items-start justify-between gap-4 p-4 rounded-xl hover:bg-white dark:hover:bg-white/5 transition-all">
+                    <div class="flex-1">
+                        <h4 class="text-lg font-bold text-secondary-blue dark:text-white">Cortado</h4>
+                        <p class="mt-1 text-sm text-[#9c7349] dark:text-[#c7a98a]">Espresso cut with a small amount of
+                            warm milk for a bold punch.</p>
+                    </div>
+                    <span
+                        class="rounded-lg bg-[#f4ede7] dark:bg-[#3d2e21] px-3 py-1 text-sm font-bold text-secondary-blue dark:text-primary whitespace-nowrap">R
+                        26.00</span>
+                </div>
+                <!-- Other Drinks Category -->
+                <div class="col-span-1 md:col-span-2 pt-10" id="other">
+                    <div class="flex items-center gap-3 mb-6 border-t border-[#f4ede7] dark:border-[#3d2e21] pt-10">
+                        <span class="material-symbols-outlined text-primary text-3xl">local_bar</span>
+                        <h2 class="text-2xl font-bold text-secondary-blue dark:text-white">Other Drinks</h2>
+                    </div>
+                </div>
+                <div
+                    class="menu-item group flex items-start justify-between gap-4 p-4 rounded-xl hover:bg-white dark:hover:bg-white/5 transition-all">
+                    <div class="flex-1">
+                        <h4 class="text-lg font-bold text-secondary-blue dark:text-white">Hot Belgian Chocolate</h4>
+                        <p class="mt-1 text-sm text-[#9c7349] dark:text-[#c7a98a]">Velvety cocoa made with real
+                            chocolate drops and frothy milk.</p>
+                    </div>
+                    <span
+                        class="rounded-lg bg-[#f4ede7] dark:bg-[#3d2e21] px-3 py-1 text-sm font-bold text-secondary-blue dark:text-primary whitespace-nowrap">R
+                        38.00</span>
+                </div>
+                <div
+                    class="menu-item group flex items-start justify-between gap-4 p-4 rounded-xl hover:bg-white dark:hover:bg-white/5 transition-all">
+                    <div class="flex-1">
+                        <h4 class="text-lg font-bold text-secondary-blue dark:text-white">Rooibos Red Latte</h4>
+                        <p class="mt-1 text-sm text-[#9c7349] dark:text-[#c7a98a]">Naturally caffeine-free South African
+                            favorite with honey.</p>
+                    </div>
+                    <span
+                        class="rounded-lg bg-[#f4ede7] dark:bg-[#3d2e21] px-3 py-1 text-sm font-bold text-secondary-blue dark:text-primary whitespace-nowrap">R
+                        35.00</span>
+                </div>
+                <!-- Snacks & Pastries Category -->
+                <div class="col-span-1 md:col-span-2 pt-10" id="snacks">
+                    <div class="flex items-center gap-3 mb-6 border-t border-[#f4ede7] dark:border-[#3d2e21] pt-10">
+                        <span class="material-symbols-outlined text-primary text-3xl">bakery_dining</span>
+                        <h2 class="text-2xl font-bold text-secondary-blue dark:text-white">Snacks &amp; Pastries</h2>
+                    </div>
+                </div>
+                <div
+                    class="menu-item group flex items-start justify-between gap-4 p-4 rounded-xl hover:bg-white dark:hover:bg-white/5 transition-all">
+                    <div class="flex-1">
+                        <h4 class="text-lg font-bold text-secondary-blue dark:text-white">Butter Croissant</h4>
+                        <p class="mt-1 text-sm text-[#9c7349] dark:text-[#c7a98a]">Flaky, buttery layers, baked fresh
+                            every morning.</p>
+                    </div>
+                    <span
+                        class="rounded-lg bg-[#f4ede7] dark:bg-[#3d2e21] px-3 py-1 text-sm font-bold text-secondary-blue dark:text-primary whitespace-nowrap">R
+                        22.00</span>
+                </div>
+                <div
+                    class="menu-item group flex items-start justify-between gap-4 p-4 rounded-xl hover:bg-white dark:hover:bg-white/5 transition-all">
+                    <div class="flex-1">
+                        <h4 class="text-lg font-bold text-secondary-blue dark:text-white">Bran &amp; Date Muffin</h4>
+                        <p class="mt-1 text-sm text-[#9c7349] dark:text-[#c7a98a]">The perfect wholesome commute
+                            companion.</p>
+                    </div>
+                    <span
+                        class="rounded-lg bg-[#f4ede7] dark:bg-[#3d2e21] px-3 py-1 text-sm font-bold text-secondary-blue dark:text-primary whitespace-nowrap">R
+                        25.00</span>
+                </div>
+            </div>
+            <!-- Location Section / Action Panel Footer -->
+            <div class="mt-20 @container">
+                <div
+                    class="flex flex-col items-center justify-between gap-8 rounded-2xl border border-primary/20 bg-white dark:bg-[#251b14] p-8 shadow-sm lg:flex-row lg:p-10">
+                    <div class="max-w-lg text-center lg:text-left">
+                        <h3 class="text-2xl font-bold text-secondary-blue dark:text-white">Ready for your coffee break?
+                        </h3>
+                        <p class="mt-3 text-base text-[#9c7349] dark:text-[#c7a98a]">
+                            Visit us at our Polokwane Drive-Through. Fast service, no parking required. We're open from
+                            6:00 AM for early commuters.
+                        </p>
+                        <div class="mt-6 flex flex-wrap justify-center lg:justify-start gap-6">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">schedule</span>
+                                <span class="text-sm font-semibold">Mon-Fri: 06:00 - 18:00</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">location_on</span>
+                                <span class="text-sm font-semibold">123 Munnik Ave, Polokwane</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-4 w-full max-w-xs">
+                        <button
+                            class="flex h-12 w-full items-center justify-center rounded-xl bg-primary text-sm font-bold text-white shadow-lg shadow-primary/30 hover:scale-[1.02] transition-transform">
+                            Open in Google Maps
+                        </button>
+                        <button
+                            class="flex h-12 w-full items-center justify-center rounded-xl border border-primary text-sm font-bold text-primary hover:bg-primary/5 transition-colors"
+                            onclick="window.location.href='contact.html'">
+                            Contact Shop
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- Footer -->
+        <footer class="mt-20 border-t border-[#f4ede7] dark:border-[#3d2e21] py-12">
+            <div class="mx-auto max-w-[1200px] px-6 lg:px-10">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div class="flex items-center gap-3 grayscale opacity-60 cursor-pointer"
+                        onclick="window.location.href='index.html'">
+                        <div
+                            class="flex h-10 w-10 items-center justify-center rounded-xl bg-white overflow-hidden p-1 border border-primary/5">
+                            <img src="assets/images/logo.png" alt="Die Koffieman Logo"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <h2 class="text-lg font-bold text-secondary-blue dark:text-white">Die Koffieman</h2>
+                    </div>
+                    <div class="flex gap-8 text-sm font-medium text-[#9c7349]">
+                        <a class="hover:text-primary transition-colors" href="#">Instagram</a>
+                        <a class="hover:text-primary transition-colors" href="#">Facebook</a>
+                        <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                    </div>
+                    <p class="text-xs text-[#9c7349]/70">© 2024 Die Koffieman. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>
